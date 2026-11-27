@@ -45,8 +45,8 @@ function DatePicker({
           disabled={disabled}
           data-empty={!date}
           className={cn(
-            "w-[240px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
-            className,
+            "data-[empty=true]:text-muted-foreground w-[240px] justify-start text-left font-normal",
+            className
           )}
         >
           <CalendarIcon />
@@ -96,8 +96,8 @@ function DateRangePicker({
           variant="outline"
           data-empty={!range?.from}
           className={cn(
-            "w-[280px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
-            className,
+            "data-[empty=true]:text-muted-foreground w-[280px] justify-start text-left font-normal",
+            className
           )}
         >
           <CalendarIcon />

@@ -51,10 +51,10 @@ const rowB: MovingCardItem[] = [
 
 export default function TestimonialWall() {
   return (
-    <section className="overflow-hidden bg-background py-24 md:py-32">
+    <section className="bg-background overflow-hidden py-24 md:py-32">
       <div className="mx-auto max-w-2xl px-6 text-center">
         <h2 className="text-h2 font-semibold">Loved by builders</h2>
-        <p className="mt-4 text-body-lg text-muted-foreground">
+        <p className="text-body-lg text-muted-foreground mt-4">
           Placeholder quotes. Replace with your own customers.
         </p>
       </div>

@@ -32,8 +32,8 @@ export function CardSpotlight({
       ref={ref}
       onPointerMove={onMove}
       className={cn(
-        "group/spot relative overflow-hidden rounded-2xl surface-premium p-6",
-        className,
+        "group/spot surface-premium relative overflow-hidden rounded-2xl p-6",
+        className
       )}
       style={{ "--r": `${radius}px`, "--spot": color } as React.CSSProperties}
       {...props}

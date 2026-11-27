@@ -12,7 +12,7 @@ export default function LoginPage() {
   const [loading, setLoading] = React.useState(false);
 
   return (
-    <div className="grid min-h-svh bg-background lg:grid-cols-2">
+    <div className="bg-background grid min-h-svh lg:grid-cols-2">
       <div className="flex items-center justify-center px-6 py-12">
         <form
           className="w-full max-w-sm"
@@ -23,10 +23,10 @@ export default function LoginPage() {
           }}
         >
           <div className="flex items-center gap-2 font-semibold">
-            <span className="size-6 rounded-md bg-foreground" /> Acme
+            <span className="bg-foreground size-6 rounded-md" /> Acme
           </div>
           <h1 className="mt-10 text-2xl font-semibold tracking-tight">Welcome back</h1>
-          <p className="mt-2 text-sm text-muted-foreground">Sign in to your account to continue.</p>
+          <p className="text-muted-foreground mt-2 text-sm">Sign in to your account to continue.</p>
           <div className="mt-8 grid grid-cols-2 gap-3">
             <Button variant="outline" type="button">
               GitHub
@@ -35,7 +35,7 @@ export default function LoginPage() {
               Google
             </Button>
           </div>
-          <div className="my-6 flex items-center gap-3 text-xs text-muted-foreground">
+          <div className="text-muted-foreground my-6 flex items-center gap-3 text-xs">
             <Separator className="flex-1" /> or <Separator className="flex-1" />
           </div>
           <div className="grid gap-4">
@@ -52,7 +52,7 @@ export default function LoginPage() {
             <div className="grid gap-2">
               <div className="flex items-center justify-between">
                 <Label htmlFor="login-password">Password</Label>
-                <a href="#" className="text-xs text-muted-foreground hover:text-foreground">
+                <a href="#" className="text-muted-foreground hover:text-foreground text-xs">
                   Forgot password?
                 </a>
               </div>
@@ -63,21 +63,21 @@ export default function LoginPage() {
               Sign in
             </Button>
           </div>
-          <p className="mt-6 text-center text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-6 text-center text-sm">
             No account?{" "}
-            <a href="#" className="font-medium text-foreground underline underline-offset-4">
+            <a href="#" className="text-foreground font-medium underline underline-offset-4">
               Sign up
             </a>
           </p>
         </form>
       </div>
-      <div className="relative hidden overflow-hidden border-l border-border bg-surface-1 lg:block">
+      <div className="border-border bg-surface-1 relative hidden overflow-hidden border-l lg:block">
         <Spotlight className="-top-20 left-10" />
         <div className="absolute inset-x-12 bottom-12">
           <blockquote className="text-xl leading-relaxed font-medium tracking-tight">
             “This placeholder quote is here so you remember to add a real testimonial.”
           </blockquote>
-          <p className="mt-4 text-sm text-muted-foreground">Placeholder Name, Example Co</p>
+          <p className="text-muted-foreground mt-4 text-sm">Placeholder Name, Example Co</p>
         </div>
       </div>
     </div>

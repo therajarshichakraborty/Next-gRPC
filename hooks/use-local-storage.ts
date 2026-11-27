@@ -3,18 +3,14 @@ import * as React from "react";
 const LOCAL_EVENT = "local-storage";
 
 function subscribe(onChange: () => void) {
-  window.addEventListener("storage", onChange); // other tabs
-  window.addEventListener(LOCAL_EVENT, onChange); // this tab
+  window.addEventListener("storage", onChange);
+  window.addEventListener(LOCAL_EVENT, onChange);
   return () => {
     window.removeEventListener("storage", onChange);
     window.removeEventListener(LOCAL_EVENT, onChange);
   };
 }
 
-/**
- * `useState` persisted to localStorage, synced across components and tabs.
- * SSR-safe: renders `initialValue` on the server and during hydration.
- */
 export function useLocalStorage<T>(key: string, initialValue: T) {
   const raw = React.useSyncExternalStore(
     subscribe,
@@ -22,16 +18,16 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
     () => null
   );
 
+  const [fallback] = React.useState(initialValue);
+
   const value = React.useMemo<T>(() => {
-    if (raw === null) return initialValue;
+    if (raw === null) return fallback;
     try {
       return JSON.parse(raw) as T;
     } catch {
-      return initialValue;
+      return fallback;
     }
-    // initialValue is intentionally not a dependency: it's only a fallback.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [raw]);
+  }, [raw, fallback]);
 
   const valueRef = React.useRef(value);
   React.useEffect(() => {
@@ -43,9 +39,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
       const resolved = next instanceof Function ? next(valueRef.current) : next;
       try {
         window.localStorage.setItem(key, JSON.stringify(resolved));
-      } catch {
-        // Quota exceeded or storage disabled — ignore.
-      }
+      } catch {}
       window.dispatchEvent(new Event(LOCAL_EVENT));
     },
     [key]

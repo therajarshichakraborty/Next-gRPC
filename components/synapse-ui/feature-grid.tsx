@@ -39,20 +39,20 @@ export default function FeatureGrid() {
     <section className="bg-background py-24 md:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-medium text-primary">Features</p>
-          <h2 className="mt-3 text-h2 font-semibold">Everything you need to ship</h2>
-          <p className="mt-4 text-body-lg text-muted-foreground">
+          <p className="text-primary text-sm font-medium">Features</p>
+          <h2 className="text-h2 mt-3 font-semibold">Everything you need to ship</h2>
+          <p className="text-body-lg text-muted-foreground mt-4">
             A complete toolkit, designed to work together from day one.
           </p>
         </div>
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <CardSpotlight key={f.title} className="p-6">
-              <div className="flex size-10 items-center justify-center rounded-lg border border-border bg-surface-2 text-primary">
+              <div className="border-border bg-surface-2 text-primary flex size-10 items-center justify-center rounded-lg border">
                 <f.icon className="size-5" />
               </div>
               <h3 className="mt-5 font-semibold tracking-tight">{f.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">{f.description}</p>
+              <p className="text-muted-foreground mt-2 text-sm leading-6">{f.description}</p>
             </CardSpotlight>
           ))}
         </div>

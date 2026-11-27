@@ -31,7 +31,7 @@ export function FlipWords({ words, interval = 2600, className }: FlipWordsProps)
         <motion.span
           key={word}
           aria-hidden="true"
-          className="inline-block text-gradient"
+          className="text-gradient inline-block"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -24, filter: "blur(6px)", scale: 1.6, position: "absolute" }}

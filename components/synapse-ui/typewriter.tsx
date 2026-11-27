@@ -58,8 +58,8 @@ export function Typewriter({
       <span
         aria-hidden="true"
         className={cn(
-          "ml-0.5 inline-block h-[1em] w-[2px] translate-y-[0.1em] animate-caret bg-primary",
-          caretClassName,
+          "animate-caret bg-primary ml-0.5 inline-block h-[1em] w-[2px] translate-y-[0.1em]",
+          caretClassName
         )}
       />
     </span>

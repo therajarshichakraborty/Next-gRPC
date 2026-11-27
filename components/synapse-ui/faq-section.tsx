@@ -32,7 +32,7 @@ export default function FaqSection() {
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="text-h2 font-semibold">Frequently asked questions</h2>
-          <p className="mt-4 text-muted-foreground">
+          <p className="text-muted-foreground mt-4">
             Can not find what you are looking for? Reach out to our team.
           </p>
           <Button variant="outline" className="mt-6">

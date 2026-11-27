@@ -30,13 +30,13 @@ export function MovingBorderButton({
       />
       <span
         aria-hidden="true"
-        className="absolute inset-0 rounded-full bg-border"
+        className="bg-border absolute inset-0 rounded-full"
         style={{ zIndex: -1 }}
       />
       <Comp
         className={cn(
-          "relative inline-flex h-10 items-center justify-center gap-2 rounded-full bg-background/95 px-5 text-sm font-medium text-foreground backdrop-blur-xl outline-none transition-colors hover:bg-background/80 focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4",
-          className,
+          "bg-background/95 text-foreground hover:bg-background/80 focus-visible:ring-ring relative inline-flex h-10 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium backdrop-blur-xl transition-colors outline-none focus-visible:ring-2 [&_svg]:size-4",
+          className
         )}
         {...props}
       >

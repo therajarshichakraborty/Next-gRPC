@@ -32,10 +32,10 @@ export function Marquee({
   return (
     <div
       className={cn(
-        "group/marquee flex overflow-hidden [gap:var(--gap)]",
+        "group/marquee flex [gap:var(--gap)] overflow-hidden",
         vertical ? "flex-col" : "flex-row",
         fade && (vertical ? "mask-edge-fade-y" : "mask-edge-fade-x"),
-        className,
+        className
       )}
       style={{ "--duration": `${duration}s`, "--gap": gap, ...style } as React.CSSProperties}
       {...props}
@@ -48,7 +48,7 @@ export function Marquee({
             "flex shrink-0 justify-around [gap:var(--gap)] motion-reduce:animate-none",
             vertical ? "animate-marquee-vertical flex-col" : "animate-marquee flex-row",
             reverse && "[animation-direction:reverse]",
-            pauseOnHover && "group-hover/marquee:[animation-play-state:paused]",
+            pauseOnHover && "group-hover/marquee:[animation-play-state:paused]"
           )}
         >
           {children}

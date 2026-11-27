@@ -36,7 +36,7 @@ function tokenize(line: string) {
     out.push(
       <span key={i} className={cls}>
         {t}
-      </span>,
+      </span>
     );
     last = i + t.length;
   }
@@ -58,12 +58,12 @@ export function CodeBlock({
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-[var(--code-bg)]",
-        className,
+        "border-border overflow-hidden rounded-xl border bg-[var(--code-bg)]",
+        className
       )}
     >
       <div
-        className="flex h-10 items-center border-b border-border pr-2"
+        className="border-border flex h-10 items-center border-b pr-2"
         role="tablist"
         aria-label="Files"
       >
@@ -75,10 +75,10 @@ export function CodeBlock({
             aria-selected={i === active}
             onClick={() => setActive(i)}
             className={cn(
-              "relative h-full px-4 font-mono text-xs transition-colors outline-none focus-visible:bg-accent",
+              "focus-visible:bg-accent relative h-full px-4 font-mono text-xs transition-colors outline-none",
               i === active
-                ? "text-foreground after:absolute after:inset-x-0 after:-bottom-px after:h-px after:bg-primary"
-                : "text-muted-foreground hover:text-foreground",
+                ? "text-foreground after:bg-primary after:absolute after:inset-x-0 after:-bottom-px after:h-px"
+                : "text-muted-foreground hover:text-foreground"
             )}
           >
             {f.name}
@@ -92,27 +92,27 @@ export function CodeBlock({
             setCopied(true);
             window.setTimeout(() => setCopied(false), 1600);
           }}
-          className="ml-auto flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground"
+          className="text-muted-foreground hover:bg-accent hover:text-foreground ml-auto flex size-7 items-center justify-center rounded-md"
         >
           {copied ? (
-            <CheckIcon className="size-3.5 text-success" />
+            <CheckIcon className="text-success size-3.5" />
           ) : (
             <CopyIcon className="size-3.5" />
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto py-3 font-mono text-[13px] leading-6 scrollbar-thin">
+      <pre className="scrollbar-thin overflow-x-auto py-3 font-mono text-[13px] leading-6">
         <code className="grid">
           {file.code.split("\n").map((line, i) => (
             <span
               key={i}
               className={cn(
                 "border-l-2 border-transparent px-4",
-                highlight.includes(i + 1) && "border-primary bg-[var(--code-highlight)]",
+                highlight.includes(i + 1) && "border-primary bg-[var(--code-highlight)]"
               )}
             >
               {showLineNumbers && (
-                <span className="mr-4 inline-block w-5 text-right text-muted-foreground/50 select-none">
+                <span className="text-muted-foreground/50 mr-4 inline-block w-5 text-right select-none">
                   {i + 1}
                 </span>
               )}

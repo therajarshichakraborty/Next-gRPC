@@ -50,7 +50,7 @@ export function ExpandableCards({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-background/70 backdrop-blur-sm"
+            className="bg-background/70 fixed inset-0 z-50 backdrop-blur-sm"
             onClick={() => setActive(null)}
           />
         )}
@@ -65,7 +65,7 @@ export function ExpandableCards({
               aria-labelledby={`${id}-title-${active.id}`}
               tabIndex={-1}
               layoutId={`${id}-card-${active.id}`}
-              className="flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl outline-none"
+              className="border-border bg-card flex max-h-[90svh] w-full max-w-lg flex-col overflow-hidden rounded-3xl border shadow-2xl outline-none"
             >
               <motion.div
                 layoutId={`${id}-cover-${active.id}`}
@@ -83,7 +83,7 @@ export function ExpandableCards({
                   </motion.h3>
                   <motion.p
                     layoutId={`${id}-sub-${active.id}`}
-                    className="text-sm text-muted-foreground"
+                    className="text-muted-foreground text-sm"
                   >
                     {active.subtitle}
                   </motion.p>
@@ -94,7 +94,7 @@ export function ExpandableCards({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                className="overflow-y-auto px-5 pb-6 text-sm leading-6 text-muted-foreground scrollbar-thin"
+                className="text-muted-foreground scrollbar-thin overflow-y-auto px-5 pb-6 text-sm leading-6"
               >
                 {active.content}
               </motion.div>
@@ -102,7 +102,7 @@ export function ExpandableCards({
                 type="button"
                 onClick={() => setActive(null)}
                 aria-label="Close"
-                className="absolute top-3 right-3 flex size-8 items-center justify-center rounded-full bg-background/80 text-foreground backdrop-blur"
+                className="bg-background/80 text-foreground absolute top-3 right-3 flex size-8 items-center justify-center rounded-full backdrop-blur"
               >
                 <XIcon className="size-4" />
               </button>
@@ -119,7 +119,7 @@ export function ExpandableCards({
                 triggerRef.current = e.currentTarget;
                 setActive(item);
               }}
-              className="flex w-full items-center gap-4 rounded-2xl p-3 text-left outline-none transition-colors hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring"
+              className="hover:bg-accent/60 focus-visible:ring-ring flex w-full items-center gap-4 rounded-2xl p-3 text-left transition-colors outline-none focus-visible:ring-2"
             >
               <motion.div
                 layoutId={`${id}-cover-${item.id}`}
@@ -132,12 +132,12 @@ export function ExpandableCards({
                 </motion.h3>
                 <motion.p
                   layoutId={`${id}-sub-${item.id}`}
-                  className="truncate text-sm text-muted-foreground"
+                  className="text-muted-foreground truncate text-sm"
                 >
                   {item.subtitle}
                 </motion.p>
               </div>
-              <span className="rounded-full bg-secondary px-3 py-1 text-xs font-medium">Open</span>
+              <span className="bg-secondary rounded-full px-3 py-1 text-xs font-medium">Open</span>
             </button>
           </motion.li>
         ))}

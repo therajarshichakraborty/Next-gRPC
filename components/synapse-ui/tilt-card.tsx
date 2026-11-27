@@ -23,8 +23,7 @@ export function TiltCard({ className, children, max = 12, glare = true, ...props
   const glareY = useTransform(y, [0, 1], ["0%", "100%"]);
   const glareBg = useTransform(
     [glareX, glareY],
-    ([gx, gy]) =>
-      `radial-gradient(circle at ${gx} ${gy}, rgb(255 255 255 / 0.18), transparent 55%)`,
+    ([gx, gy]) => `radial-gradient(circle at ${gx} ${gy}, rgb(255 255 255 / 0.18), transparent 55%)`
   );
 
   function onMove(e: React.PointerEvent<HTMLDivElement>) {
@@ -45,7 +44,7 @@ export function TiltCard({ className, children, max = 12, glare = true, ...props
         onPointerMove={onMove}
         onPointerLeave={reset}
         style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className={cn("relative rounded-2xl surface-card p-6 will-change-transform", className)}
+        className={cn("surface-card relative rounded-2xl p-6 will-change-transform", className)}
         {...(props as React.ComponentProps<typeof motion.div>)}
       >
         <div style={{ transform: "translateZ(40px)" }}>{children}</div>

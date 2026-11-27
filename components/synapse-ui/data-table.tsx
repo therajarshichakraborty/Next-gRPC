@@ -136,7 +136,7 @@ function DataTable<TData, TValue>({
           )}
         </div>
       )}
-      <div className="overflow-hidden rounded-xl border border-border bg-card">
+      <div className="border-border bg-card overflow-hidden rounded-xl border">
         <Table>
           <TableHeader className="bg-surface-2/60">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -166,7 +166,7 @@ function DataTable<TData, TValue>({
               <TableRow>
                 <TableCell
                   colSpan={columns.length}
-                  className="h-24 text-center text-muted-foreground"
+                  className="text-muted-foreground h-24 text-center"
                 >
                   {emptyMessage}
                 </TableCell>
@@ -175,7 +175,7 @@ function DataTable<TData, TValue>({
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-between gap-2 pt-4 text-sm text-muted-foreground">
+      <div className="text-muted-foreground flex items-center justify-between gap-2 pt-4 text-sm">
         <span>
           {table.getFilteredSelectedRowModel().rows.length > 0
             ? `${table.getFilteredSelectedRowModel().rows.length} of ${table.getFilteredRowModel().rows.length} row(s) selected`
@@ -225,7 +225,7 @@ function DataTableColumnHeader<TData, TValue>({
     <Button
       variant="ghost"
       size="sm"
-      className={cn("-ml-3 h-8 data-[state=open]:bg-accent", className)}
+      className={cn("data-[state=open]:bg-accent -ml-3 h-8", className)}
       onClick={() => column.toggleSorting(sorted === "asc")}
       aria-label={`Sort by ${title}`}
     >

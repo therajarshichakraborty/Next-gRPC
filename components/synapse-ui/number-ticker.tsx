@@ -36,7 +36,7 @@ export function NumberTicker({
   const format = React.useCallback(
     (n: number) =>
       `${prefix}${Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(Number(n.toFixed(decimals)))}${suffix}`,
-    [decimals, locale, prefix, suffix],
+    [decimals, locale, prefix, suffix]
   );
 
   React.useEffect(() => {
@@ -54,13 +54,13 @@ export function NumberTicker({
       spring.on("change", (latest) => {
         if (ref.current) ref.current.textContent = format(latest);
       }),
-    [format, spring],
+    [format, spring]
   );
 
   return (
     <span
       ref={ref}
-      className={cn("inline-block tabular-nums tracking-tight", className)}
+      className={cn("inline-block tracking-tight tabular-nums", className)}
       aria-label={format(value)}
     >
       {format(from)}

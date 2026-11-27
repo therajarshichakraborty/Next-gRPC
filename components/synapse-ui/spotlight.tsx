@@ -21,8 +21,8 @@ export function Spotlight({
     <svg
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute top-0 left-0 z-0 h-[169%] w-[138%] opacity-0 animate-spotlight motion-reduce:animate-none motion-reduce:opacity-100 lg:w-[84%]",
-        className,
+        "animate-spotlight pointer-events-none absolute top-0 left-0 z-0 h-[169%] w-[138%] opacity-0 motion-reduce:animate-none motion-reduce:opacity-100 lg:w-[84%]",
+        className
       )}
       viewBox="0 0 3787 2842"
       fill="none"

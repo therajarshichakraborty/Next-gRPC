@@ -10,14 +10,14 @@ const columns = [
 
 export default function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t border-border bg-background">
+    <footer className="border-border bg-background overflow-hidden border-t">
       <div className="mx-auto max-w-6xl px-6 pt-16 pb-8">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div className="max-w-sm">
             <div className="flex items-center gap-2 font-semibold">
-              <span className="size-6 rounded-md bg-foreground" /> Acme
+              <span className="bg-foreground size-6 rounded-md" /> Acme
             </div>
-            <p className="mt-4 text-sm text-muted-foreground">
+            <p className="text-muted-foreground mt-4 text-sm">
               Get product updates in your inbox, once a month.
             </p>
             <form className="mt-4 flex gap-2">
@@ -32,7 +32,7 @@ export default function SiteFooter() {
                 <ul className="mt-4 space-y-3">
                   {c.links.map((l) => (
                     <li key={l}>
-                      <a href="#" className="text-sm text-muted-foreground hover:text-foreground">
+                      <a href="#" className="text-muted-foreground hover:text-foreground text-sm">
                         {l}
                       </a>
                     </li>
@@ -42,7 +42,7 @@ export default function SiteFooter() {
             ))}
           </div>
         </div>
-        <div className="mt-14 border-t border-border pt-6 text-xs text-muted-foreground">
+        <div className="border-border text-muted-foreground mt-14 border-t pt-6 text-xs">
           © 2026 Acme Inc. All rights reserved.
         </div>
       </div>

@@ -27,10 +27,10 @@ export function BentoCard({ title, description, icon, header, className }: Bento
         <div className="relative flex min-h-0 flex-1 overflow-hidden rounded-xl">{header}</div>
       )}
       <div className="transition-transform duration-300 group-hover/spot:translate-x-1">
-        {icon && <div className="mb-2 text-primary [&_svg]:size-5">{icon}</div>}
+        {icon && <div className="text-primary mb-2 [&_svg]:size-5">{icon}</div>}
         <h3 className="font-semibold tracking-tight">{title}</h3>
         {description && (
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">{description}</p>
+          <p className="text-muted-foreground mt-1 text-sm leading-6">{description}</p>
         )}
       </div>
     </CardSpotlight>

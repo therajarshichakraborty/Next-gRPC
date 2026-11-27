@@ -1,11 +1,10 @@
 import "dotenv/config";
 import { Server, ServerCredentials } from "@grpc/grpc-js";
-import { UserServiceService } from "../generated/proto/user";
-import { userService } from "./services/user.service";
+import { registerServices } from "./services";
 import { prisma } from "./db";
 
 const server = new Server();
-server.addService(UserServiceService, userService);
+registerServices(server);
 
 const port = process.env.GRPC_PORT ?? "50051";
 

@@ -22,12 +22,12 @@ export function GlowingCard({
       {glow && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -inset-px rounded-[inherit] bg-brand opacity-10 blur-2xl"
+          className="bg-brand pointer-events-none absolute -inset-px rounded-[inherit] opacity-10 blur-2xl"
           style={{ borderRadius: "var(--radius-2xl)" }}
         />
       )}
       <div
-        className={cn("border-beam relative rounded-2xl p-6 text-card-foreground", className)}
+        className={cn("border-beam text-card-foreground relative rounded-2xl p-6", className)}
         style={{ "--duration": `${duration}s`, ...style } as React.CSSProperties}
         {...props}
       >

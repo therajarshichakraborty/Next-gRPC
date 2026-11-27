@@ -5,14 +5,11 @@ const envSchema = z.object({
   DATABASE_URL: z.url(),
   GRPC_URL: z.string().min(1).default("localhost:50051"),
   GRPC_PORT: z.coerce.number().int().positive().default(50051),
+  REDIS_URL: z.string().min(1).default("redis://localhost:6379"),
 });
 
 export type EnvVars = z.infer<typeof envSchema>;
 
-/**
- * Typed, validated access to environment variables. Validation runs once, on
- * first access, and fails fast with a readable message.
- */
 export class Env {
   private static cache?: EnvVars;
 
@@ -59,6 +56,10 @@ export class Env {
 
   static get grpcUrl() {
     return Env.get("GRPC_URL");
+  }
+
+  static get redisUrl() {
+    return Env.get("REDIS_URL");
   }
 
   static get grpcPort() {

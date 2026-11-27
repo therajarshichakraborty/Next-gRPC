@@ -29,7 +29,7 @@ export function GradientText({
       className={cn(
         "inline-block bg-[length:200%_auto] bg-clip-text text-transparent motion-reduce:animate-none",
         animate && "animate-[shimmer_var(--duration)_linear_infinite]",
-        className,
+        className
       )}
       style={
         {

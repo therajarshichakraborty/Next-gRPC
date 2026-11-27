@@ -1,9 +1,5 @@
 import * as React from "react";
 
-/**
- * Copies text to the clipboard. `copied` stays true for `resetAfter` ms so
- * a button can show a "Copied!" state.
- */
 export function useCopyToClipboard(resetAfter = 2000) {
   const [copied, setCopied] = React.useState(false);
   const timerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);

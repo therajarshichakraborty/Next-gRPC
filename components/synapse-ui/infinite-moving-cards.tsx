@@ -31,11 +31,11 @@ export function InfiniteMovingCards({
       {items.map((item) => (
         <figure
           key={item.name + item.quote}
-          className="relative w-[320px] shrink-0 rounded-2xl surface-card p-5 sm:w-[380px]"
+          className="surface-card relative w-[320px] shrink-0 rounded-2xl p-5 sm:w-[380px]"
         >
-          <blockquote className="text-sm leading-6 text-foreground/90">“{item.quote}”</blockquote>
+          <blockquote className="text-foreground/90 text-sm leading-6">“{item.quote}”</blockquote>
           <figcaption className="mt-4 flex items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground">
+            <span className="bg-muted text-foreground flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
               {item.name
                 .split(" ")
                 .map((p) => p[0])
@@ -44,7 +44,7 @@ export function InfiniteMovingCards({
             </span>
             <span className="grid">
               <span className="text-sm font-medium">{item.name}</span>
-              <span className="text-xs text-muted-foreground">{item.title}</span>
+              <span className="text-muted-foreground text-xs">{item.title}</span>
             </span>
           </figcaption>
         </figure>

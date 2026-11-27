@@ -32,14 +32,14 @@ export default function SignupPage() {
   });
 
   return (
-    <div className="relative flex min-h-svh items-center justify-center overflow-hidden bg-background px-6 py-12">
+    <div className="bg-background relative flex min-h-svh items-center justify-center overflow-hidden px-6 py-12">
       <div
         aria-hidden="true"
-        className="absolute top-1/4 left-1/2 size-96 -translate-x-1/2 rounded-full bg-brand/10 blur-3xl"
+        className="bg-brand/10 absolute top-1/4 left-1/2 size-96 -translate-x-1/2 rounded-full blur-3xl"
       />
-      <div className="relative w-full max-w-md rounded-2xl glass border border-border p-8 shadow-2xl">
+      <div className="glass border-border relative w-full max-w-md rounded-2xl border p-8 shadow-2xl">
         <h1 className="text-2xl font-semibold tracking-tight">Create your account</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="text-muted-foreground mt-2 text-sm">
           Start your 14-day free trial. No credit card needed.
         </p>
         <Form {...form}>
@@ -80,7 +80,7 @@ export default function SignupPage() {
                         onCheckedChange={(v) => field.onChange(v === true)}
                       />
                     </FormControl>
-                    <FormLabel className="font-normal text-muted-foreground">
+                    <FormLabel className="text-muted-foreground font-normal">
                       I agree to the terms and privacy policy
                     </FormLabel>
                   </div>

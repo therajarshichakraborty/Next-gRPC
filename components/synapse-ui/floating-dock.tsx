@@ -41,8 +41,8 @@ export function FloatingDock({
       onMouseMove={(e) => mouseX.set(e.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={cn(
-        "glass mx-auto flex h-16 items-end gap-3 rounded-2xl border border-border px-3 pb-3",
-        className,
+        "glass border-border mx-auto flex h-16 items-end gap-3 rounded-2xl border px-3 pb-3",
+        className
       )}
     >
       {items.map((item) => (
@@ -82,7 +82,7 @@ function DockIcon({
   const iconTarget = useTransform(
     distance,
     [-150, 0, 150],
-    [size * 0.5, magnification * 0.5, size * 0.5],
+    [size * 0.5, magnification * 0.5, size * 0.5]
   );
   const iconSize = useSpring(iconTarget, { mass: 0.1, stiffness: 160, damping: 12 });
 
@@ -99,13 +99,13 @@ function DockIcon({
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
       style={reduce ? { width: size, height: size } : { width, height: width }}
-      className="relative flex aspect-square items-center justify-center rounded-full border border-border bg-surface-2 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+      className="border-border bg-surface-2 text-muted-foreground hover:text-foreground focus-visible:ring-ring relative flex aspect-square items-center justify-center rounded-full border transition-colors outline-none focus-visible:ring-2"
     >
       {hovered && (
         <motion.span
           initial={{ opacity: 0, y: 6, x: "-50%" }}
           animate={{ opacity: 1, y: 0, x: "-50%" }}
-          className="pointer-events-none absolute -top-9 left-1/2 rounded-md border border-border bg-popover px-2 py-0.5 text-xs whitespace-nowrap text-popover-foreground shadow-md"
+          className="border-border bg-popover text-popover-foreground pointer-events-none absolute -top-9 left-1/2 rounded-md border px-2 py-0.5 text-xs whitespace-nowrap shadow-md"
         >
           {item.title}
         </motion.span>

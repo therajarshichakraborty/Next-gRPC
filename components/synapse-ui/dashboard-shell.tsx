@@ -74,12 +74,12 @@ export default function DashboardShell() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground">
+                <span className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-lg text-sm font-semibold">
                   A
                 </span>
                 <span className="grid text-left text-sm leading-tight">
                   <span className="font-semibold">Acme Inc</span>
-                  <span className="text-xs text-muted-foreground">Enterprise</span>
+                  <span className="text-muted-foreground text-xs">Enterprise</span>
                 </span>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -114,13 +114,13 @@ export default function DashboardShell() {
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-14 items-center gap-2 border-b border-border px-4">
+        <header className="border-border flex h-14 items-center gap-2 border-b px-4">
           <SidebarTrigger />
           <Separator orientation="vertical" className="h-4" />
           <span className="text-sm font-medium">Overview</span>
           <div className="ml-auto flex items-center gap-2">
             <div className="relative hidden sm:block">
-              <SearchIcon className="absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+              <SearchIcon className="text-muted-foreground absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
               <Input placeholder="Search..." aria-label="Search" className="h-8 w-56 pl-8" />
             </div>
             <Button variant="ghost" size="icon-sm" aria-label="Notifications">

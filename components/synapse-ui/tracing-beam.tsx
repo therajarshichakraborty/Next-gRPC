@@ -34,16 +34,16 @@ export function TracingBeam({ children, className }: TracingBeamProps) {
     <motion.div ref={ref} className={cn("relative mx-auto h-full w-full max-w-3xl", className)}>
       <div aria-hidden="true" className="absolute top-3 -left-2 md:-left-14">
         <motion.div
-          className="ml-[27px] flex size-4 items-center justify-center rounded-full border border-border shadow-sm"
+          className="border-border ml-[27px] flex size-4 items-center justify-center rounded-full border shadow-sm"
           style={{
             boxShadow: useTransform(
               scrollYProgress,
               [0, 0.02],
-              ["0 0 0 4px var(--glow-ring)", "none"],
+              ["0 0 0 4px var(--glow-ring)", "none"]
             ),
           }}
         >
-          <span className="size-2 rounded-full border border-primary/40 bg-primary" />
+          <span className="border-primary/40 bg-primary size-2 rounded-full border" />
         </motion.div>
         <svg viewBox={`0 0 20 ${svgHeight}`} width="20" height={svgHeight} className="ml-4 block">
           <path

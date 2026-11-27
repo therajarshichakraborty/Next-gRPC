@@ -1,7 +1,7 @@
 import * as React from "react";
 
-import type { ApiErrorJSON } from "@/lib/api-error";
-import type { ApiResult } from "@/lib/api-resonse";
+import type { ApiErrorJSON } from "@/lib/http/api-error";
+import type { ApiResult } from "@/lib/http/api-response";
 
 type Action<TArgs extends unknown[], TData> = (...args: TArgs) => Promise<ApiResult<TData>>;
 
@@ -11,16 +11,6 @@ export interface UseServerActionOptions<TData> {
   onSettled?: () => void;
 }
 
-/**
- * Calls a server action wrapped with `AsyncHandler.action` and tracks its
- * pending / data / error state.
- *
- * @example
- * const { execute, isPending, error } = useServerAction(createUserAction, {
- *   onSuccess: () => toast.success("User created"),
- *   onError: (e) => toast.error(e.message),
- * });
- */
 export function useServerAction<TArgs extends unknown[], TData>(
   action: Action<TArgs, TData>,
   options: UseServerActionOptions<TData> = {}
@@ -29,7 +19,6 @@ export function useServerAction<TArgs extends unknown[], TData>(
   const [data, setData] = React.useState<TData | null>(null);
   const [error, setError] = React.useState<ApiErrorJSON | null>(null);
 
-  // Keep the latest action/callbacks without changing `execute`'s identity.
   const actionRef = React.useRef(action);
   const optionsRef = React.useRef(options);
   React.useEffect(() => {
@@ -45,7 +34,6 @@ export function useServerAction<TArgs extends unknown[], TData>(
     try {
       result = await actionRef.current(...args);
     } catch (e) {
-      // Network failure or an action that threw instead of returning a result.
       result = {
         success: false,
         statusCode: 500,

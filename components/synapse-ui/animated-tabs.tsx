@@ -60,9 +60,9 @@ export function AnimatedTabs({
         role="tablist"
         className={cn(
           "relative inline-flex items-center gap-1",
-          variant === "pill" && "rounded-full border border-border bg-surface-1 p-1",
-          variant === "underline" && "border-b border-border",
-          listClassName,
+          variant === "pill" && "border-border bg-surface-1 rounded-full border p-1",
+          variant === "underline" && "border-border border-b",
+          listClassName
         )}
       >
         {tabs.map((tab, i) => {
@@ -82,9 +82,9 @@ export function AnimatedTabs({
               onClick={() => select(tab.value)}
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
-                "relative px-4 py-1.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+                "focus-visible:ring-ring relative px-4 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2",
                 variant === "pill" ? "rounded-full" : "pb-2.5",
-                selected ? "text-foreground" : "text-muted-foreground hover:text-foreground",
+                selected ? "text-foreground" : "text-muted-foreground hover:text-foreground"
               )}
             >
               {selected && (
@@ -94,8 +94,8 @@ export function AnimatedTabs({
                   className={cn(
                     "absolute",
                     variant === "pill" &&
-                      "inset-0 rounded-full bg-primary/15 ring-1 ring-primary/30",
-                    variant === "underline" && "inset-x-2 -bottom-px h-0.5 rounded-full bg-primary",
+                      "bg-primary/15 ring-primary/30 inset-0 rounded-full ring-1",
+                    variant === "underline" && "bg-primary inset-x-2 -bottom-px h-0.5 rounded-full"
                   )}
                 />
               )}

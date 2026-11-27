@@ -41,19 +41,18 @@ export function Terminal({
   const reduce = useReducedMotion();
   const [step, setStep] = React.useState(0);
   const [chars, setChars] = React.useState(0);
+  const shown = reduce ? lines.length : step;
 
   React.useEffect(() => {
     if (!inView) {
-      if (loop) {
+      if (!loop) return;
+      const id = window.setTimeout(() => {
         setStep(0);
         setChars(0);
-      }
-      return;
+      }, 0);
+      return () => window.clearTimeout(id);
     }
-    if (reduce) {
-      setStep(lines.length);
-      return;
-    }
+    if (reduce) return;
     const line = lines[step];
     if (!line) return;
     if (line.type === "command" && chars < line.text.length) {
@@ -65,7 +64,7 @@ export function Terminal({
         setStep((s) => s + 1);
         setChars(0);
       },
-      line.type === "command" ? 420 : lineDelay,
+      line.type === "command" ? 420 : lineDelay
     );
     return () => window.clearTimeout(id);
   }, [chars, inView, lineDelay, lines, loop, reduce, step, typeSpeed]);
@@ -74,34 +73,34 @@ export function Terminal({
     <div
       ref={ref}
       className={cn(
-        "overflow-hidden rounded-xl border border-border bg-[var(--code-bg)] shadow-2xl shadow-black/20",
-        className,
+        "border-border overflow-hidden rounded-xl border bg-[var(--code-bg)] shadow-2xl shadow-black/20",
+        className
       )}
     >
-      <div className="flex h-10 items-center gap-2 border-b border-border px-4">
+      <div className="border-border flex h-10 items-center gap-2 border-b px-4">
         <span className="size-3 rounded-full bg-[#ff5f57]" />
         <span className="size-3 rounded-full bg-[#febc2e]" />
         <span className="size-3 rounded-full bg-[#28c840]" />
-        <span className="ml-3 font-mono text-xs text-muted-foreground">{title}</span>
+        <span className="text-muted-foreground ml-3 font-mono text-xs">{title}</span>
       </div>
       <div className="min-h-[12rem] p-4 font-mono text-[13px] leading-6" aria-live="polite">
         <span className="sr-only">{lines.map((l) => l.text).join(". ")}</span>
         <div aria-hidden="true">
-          {lines.slice(0, step + 1).map((line, i) => {
-            const done = i < step;
+          {lines.slice(0, shown + 1).map((line, i) => {
+            const done = i < shown;
             if (line.type === "command") {
               const text = done ? line.text : line.text.slice(0, chars);
               return (
                 <div key={i} className="flex">
-                  <span className="mr-2 text-primary">❯</span>
+                  <span className="text-primary mr-2">❯</span>
                   <span className="text-foreground">{text}</span>
                   {!done && (
-                    <span className="ml-px inline-block h-5 w-2 animate-caret bg-foreground/70" />
+                    <span className="animate-caret bg-foreground/70 ml-px inline-block h-5 w-2" />
                   )}
                 </div>
               );
             }
-            if (!done && i === step) return null;
+            if (!done && i === shown) return null;
             return (
               <motion.div
                 key={i}

@@ -1,9 +1,5 @@
 import * as React from "react";
 
-/**
- * Returns `value` after it has stopped changing for `delay` ms.
- * Handy for search inputs that hit the server.
- */
 export function useDebounce<T>(value: T, delay = 300): T {
   const [debounced, setDebounced] = React.useState(value);
 
@@ -15,14 +11,6 @@ export function useDebounce<T>(value: T, delay = 300): T {
   return debounced;
 }
 
-/**
- * Returns `run` — a stable, debounced version of `callback` — plus `cancel`
- * and `flush`. Pending calls are cancelled on unmount.
- *
- * @example
- * const save = useDebouncedCallback((value: string) => saveDraft(value), 500);
- * <input onChange={(e) => save.run(e.target.value)} onBlur={save.flush} />
- */
 export function useDebouncedCallback<TArgs extends unknown[]>(
   callback: (...args: TArgs) => void,
   delay = 300

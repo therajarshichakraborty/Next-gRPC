@@ -5,23 +5,23 @@ import { Button } from "@/components/synapse-ui/button";
 
 export default function HeroSpotlight() {
   return (
-    <section className="relative isolate overflow-hidden bg-background">
+    <section className="bg-background relative isolate overflow-hidden">
       <Spotlight className="-top-40 left-0 md:-top-24 md:left-60" />
       <div className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-28 pb-24 text-center md:pt-36 md:pb-32">
         <Link
           href="#"
-          className="group inline-flex items-center gap-2 rounded-full border border-border bg-surface-1/70 py-1 pr-3 pl-1 text-sm text-muted-foreground backdrop-blur transition-colors hover:border-border-strong hover:text-foreground"
+          className="group border-border bg-surface-1/70 text-muted-foreground hover:border-border-strong hover:text-foreground inline-flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm backdrop-blur transition-colors"
         >
-          <span className="inline-flex items-center gap-1 rounded-full bg-primary/15 px-2 py-0.5 text-xs font-medium text-primary">
+          <span className="bg-primary/15 text-primary inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium">
             <SparklesIcon className="size-3" /> New
           </span>
           Introducing workflows
           <ArrowRightIcon className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
-        <h1 className="mt-8 text-display font-semibold text-gradient-subtle">
+        <h1 className="text-display text-gradient-subtle mt-8 font-semibold">
           The platform for <span className="text-gradient">ambitious teams</span>
         </h1>
-        <p className="mt-6 max-w-2xl text-body-lg text-muted-foreground">
+        <p className="text-body-lg text-muted-foreground mt-6 max-w-2xl">
           Plan, build and ship from one beautiful workspace. Fast by default, secure by design,
           delightful to use.
         </p>
@@ -33,7 +33,7 @@ export default function HeroSpotlight() {
             Talk to sales
           </Button>
         </div>
-        <p className="mt-6 text-xs text-muted-foreground">
+        <p className="text-muted-foreground mt-6 text-xs">
           No credit card required · Free for teams up to 5
         </p>
       </div>

@@ -100,7 +100,7 @@ export function Sparkles({
     <canvas
       ref={ref}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 size-full text-foreground/80", className)}
+      className={cn("text-foreground/80 pointer-events-none absolute inset-0 size-full", className)}
     />
   );
 }

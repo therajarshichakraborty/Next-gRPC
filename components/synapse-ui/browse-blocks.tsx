@@ -22,17 +22,17 @@ export function BrowseBlocksButton() {
         <Button
           className={cn(
             "relative inline-flex items-center justify-center gap-4 rounded-xl font-medium",
-            "relative h-12 px-6 min-w-72 md:min-w-56",
+            "relative h-12 min-w-72 px-6 md:min-w-56",
             "bg-background",
             "text-foreground",
-            "border border-border",
+            "border-border border",
             "hover:bg-zinc-50 dark:hover:bg-zinc-900",
             "backdrop-blur-xs",
-            "shadow-sm transition-all duration-200",
+            "shadow-sm transition-all duration-200"
           )}
         >
-          <span className="font-medium flex items-center gap-2">Visit Premium UI Blocks</span>
-          <ArrowRight className="w-5 h-5" />
+          <span className="flex items-center gap-2 font-medium">Visit Premium UI Blocks</span>
+          <ArrowRight className="h-5 w-5" />
         </Button>
       </motion.div>
     </Link>

@@ -26,7 +26,7 @@ export function GridBackground({
         variant === "grid" ? "bg-grid" : "bg-dots",
         fade === "center" && "mask-radial-fade",
         fade === "top" && "mask-top-fade",
-        className,
+        className
       )}
       style={
         {

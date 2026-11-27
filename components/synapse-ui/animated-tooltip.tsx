@@ -50,12 +50,12 @@ export function AnimatedTooltip({
                 }}
                 exit={{ opacity: 0, y: 20, scale: 0.6 }}
                 style={{ translateX, rotate }}
-                className="absolute -top-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center rounded-lg border border-border bg-popover px-4 py-2 whitespace-nowrap shadow-xl"
+                className="border-border bg-popover absolute -top-16 left-1/2 z-50 flex -translate-x-1/2 flex-col items-center rounded-lg border px-4 py-2 whitespace-nowrap shadow-xl"
                 role="tooltip"
               >
-                <span className="absolute inset-x-6 -bottom-px h-px bg-gradient-to-r from-transparent via-brand to-transparent" />
+                <span className="via-brand absolute inset-x-6 -bottom-px h-px bg-gradient-to-r from-transparent to-transparent" />
                 <span className="text-sm font-semibold">{item.name}</span>
-                <span className="text-xs text-muted-foreground">{item.designation}</span>
+                <span className="text-muted-foreground text-xs">{item.designation}</span>
               </motion.div>
             )}
           </AnimatePresence>
@@ -64,13 +64,13 @@ export function AnimatedTooltip({
             aria-label={`${item.name}, ${item.designation}`}
             onFocus={() => setHovered(item.id)}
             onBlur={() => setHovered(null)}
-            className="relative block size-12 overflow-hidden rounded-full border-2 border-background outline-none transition-transform duration-300 group-hover:z-30 group-hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring"
+            className="border-background focus-visible:ring-ring relative block size-12 overflow-hidden rounded-full border-2 transition-transform duration-300 outline-none group-hover:z-30 group-hover:scale-105 focus-visible:ring-2"
           >
             {item.image ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={item.image} alt="" className="size-full object-cover" />
             ) : (
-              <span className="flex size-full items-center justify-center bg-muted text-sm font-semibold text-foreground">
+              <span className="bg-muted text-foreground flex size-full items-center justify-center text-sm font-semibold">
                 {item.name
                   .split(" ")
                   .map((p) => p[0])

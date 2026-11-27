@@ -8,10 +8,6 @@ export interface ApiErrorJSON {
   details?: unknown;
 }
 
-/**
- * Application-level error carrying an HTTP status code, a machine-readable
- * code and optional details (e.g. validation issues).
- */
 export class ApiError extends Error {
   public readonly statusCode: number;
   public readonly code: string;
@@ -25,8 +21,6 @@ export class ApiError extends Error {
     this.details = details;
     Object.setPrototypeOf(this, new.target.prototype);
   }
-
-  /* ------------------------------ factories ------------------------------ */
 
   static badRequest(message = "Bad request", details?: unknown) {
     return new ApiError(400, message, "BAD_REQUEST", details);
@@ -48,6 +42,10 @@ export class ApiError extends Error {
     return new ApiError(409, message, "CONFLICT");
   }
 
+  static tooManyRequests(message = "Too many requests") {
+    return new ApiError(429, message, "TOO_MANY_REQUESTS");
+  }
+
   static internal(message = "Internal server error", details?: unknown) {
     return new ApiError(500, message, "INTERNAL", details);
   }
@@ -55,8 +53,6 @@ export class ApiError extends Error {
   static unavailable(message = "Service unavailable") {
     return new ApiError(503, message, "UNAVAILABLE");
   }
-
-  /* ------------------------------ conversion ----------------------------- */
 
   private static readonly GRPC_TO_HTTP: Partial<Record<GrpcStatus, [number, string]>> = {
     [GrpcStatus.INVALID_ARGUMENT]: [400, "BAD_REQUEST"],
@@ -82,17 +78,32 @@ export class ApiError extends Error {
     );
   }
 
-  /** Maps a gRPC ServiceError to an ApiError with the matching HTTP status. */
   static fromGrpc(error: ServiceError) {
     const [statusCode, code] = ApiError.GRPC_TO_HTTP[error.code as GrpcStatus] ?? [500, "INTERNAL"];
     return new ApiError(statusCode, error.details || error.message, code);
   }
 
-  /** Normalises any thrown value into an ApiError. */
+  private static readonly CONNECTION_CODES = new Set([
+    "ECONNREFUSED",
+    "ECONNRESET",
+    "ETIMEDOUT",
+    "ENOTFOUND",
+    "P1001",
+    "P1002",
+  ]);
+
+  static isConnectionError(error: unknown): boolean {
+    if (!(error instanceof Error)) return false;
+    const { code, name, cause } = error as Error & { code?: unknown; cause?: unknown };
+    if (name === "PrismaClientInitializationError") return true;
+    if (typeof code === "string" && ApiError.CONNECTION_CODES.has(code)) return true;
+    return cause !== undefined && cause !== error && ApiError.isConnectionError(cause);
+  }
+
   static from(error: unknown) {
     if (error instanceof ApiError) return error;
     if (ApiError.isGrpcError(error)) return ApiError.fromGrpc(error);
-    if (error instanceof Error) return ApiError.internal(error.message);
+    if (ApiError.isConnectionError(error)) return ApiError.unavailable("Database is unreachable");
     return ApiError.internal();
   }
 

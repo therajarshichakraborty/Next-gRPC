@@ -24,7 +24,7 @@ export function ParallaxScroll({ items, className, height = "32rem" }: ParallaxS
   return (
     <div
       ref={ref}
-      className={cn("w-full overflow-y-auto rounded-2xl scrollbar-thin", className)}
+      className={cn("w-full scrollbar-thin overflow-y-auto rounded-2xl", className)}
       style={{ height }}
     >
       <div className="mx-auto grid max-w-4xl grid-cols-2 items-start gap-4 px-4 py-10 md:grid-cols-3">
@@ -37,7 +37,7 @@ export function ParallaxScroll({ items, className, height = "32rem" }: ParallaxS
             {col.map((bg, i) => (
               <div
                 key={i}
-                className="aspect-[3/4] rounded-xl border border-border"
+                className="border-border aspect-[3/4] rounded-xl border"
                 style={{ background: bg }}
               />
             ))}

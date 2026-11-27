@@ -42,15 +42,15 @@ export function FloatingNavbar({
         animate={{ y: visible ? 0 : -96, opacity: visible ? 1 : 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
         className={cn(
-          "glass fixed inset-x-0 top-6 z-50 mx-auto flex w-max max-w-[calc(100%-2rem)] items-center gap-1 rounded-full border border-border py-1.5 pr-1.5 pl-4 shadow-lg",
-          className,
+          "glass border-border fixed inset-x-0 top-6 z-50 mx-auto flex w-max max-w-[calc(100%-2rem)] items-center gap-1 rounded-full border py-1.5 pr-1.5 pl-4 shadow-lg",
+          className
         )}
       >
         {items.map((item) => (
           <Link
             key={item.name}
             href={item.href}
-            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="text-muted-foreground hover:text-foreground flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm transition-colors"
           >
             {item.icon && <span className="sm:hidden [&_svg]:size-4">{item.icon}</span>}
             <span className={cn(item.icon && "hidden sm:inline")}>{item.name}</span>

@@ -1,4 +1,4 @@
-import { ApiError, type ApiErrorJSON } from "@/lib/api-error";
+import { ApiError, type ApiErrorJSON } from "@/lib/http/api-error";
 
 export interface ApiSuccessJSON<T> {
   success: true;
@@ -7,10 +7,8 @@ export interface ApiSuccessJSON<T> {
   data: T;
 }
 
-/** Plain, serialisable result — safe to return from server actions. */
 export type ApiResult<T> = ApiSuccessJSON<T> | ApiErrorJSON;
 
-/** Uniform success response wrapper. */
 export class ApiResponse<T = unknown> {
   public readonly success = true as const;
 
@@ -32,7 +30,6 @@ export class ApiResponse<T = unknown> {
     return new ApiResponse(204, null, message);
   }
 
-  /** Builds a plain error result from any thrown value. */
   static error(error: unknown): ApiErrorJSON {
     return ApiError.from(error).toJSON();
   }
@@ -46,7 +43,6 @@ export class ApiResponse<T = unknown> {
     };
   }
 
-  /** Converts to a Web `Response` for route handlers. */
   toResponse(init?: ResponseInit): Response {
     if (this.statusCode === 204) return new Response(null, { ...init, status: 204 });
     return Response.json(this.toJSON(), { ...init, status: this.statusCode });

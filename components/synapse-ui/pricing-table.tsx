@@ -41,10 +41,10 @@ export default function PricingTable() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-h2 font-semibold">Simple, transparent pricing</h2>
-          <p className="mt-4 text-body-lg text-muted-foreground">
+          <p className="text-body-lg text-muted-foreground mt-4">
             Start free. Upgrade when you are ready.
           </p>
-          <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-border bg-surface-1 px-4 py-2">
+          <div className="border-border bg-surface-1 mt-8 inline-flex items-center gap-3 rounded-full border px-4 py-2">
             <Label htmlFor="billing">Monthly</Label>
             <Switch
               id="billing"
@@ -70,7 +70,7 @@ export default function PricingTable() {
                   "relative flex flex-col rounded-2xl p-8",
                   plan.featured
                     ? "border-beam shadow-[0_20px_60px_-20px_var(--glow-color)]"
-                    : "surface-card",
+                    : "surface-card"
                 )}
               >
                 {plan.featured && (
@@ -79,19 +79,19 @@ export default function PricingTable() {
                   </Badge>
                 )}
                 <h3 className="font-semibold">{plan.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{plan.description}</p>
+                <p className="text-muted-foreground mt-1 text-sm">{plan.description}</p>
                 <div className="mt-6 flex items-baseline gap-1">
                   <span className="text-4xl font-semibold tracking-tight tabular-nums">
                     {price}
                   </span>
                   {plan.monthly !== null && (
-                    <span className="text-sm text-muted-foreground">/ month</span>
+                    <span className="text-muted-foreground text-sm">/ month</span>
                   )}
                 </div>
                 <ul className="mt-8 grid flex-1 gap-3 text-sm">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-3">
-                      <CheckIcon className="size-4 text-primary" /> {f}
+                      <CheckIcon className="text-primary size-4" /> {f}
                     </li>
                   ))}
                 </ul>
