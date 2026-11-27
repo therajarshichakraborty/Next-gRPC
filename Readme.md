@@ -1,1 +1,1 @@
-# Next.js + gRPC Starter
+Next.js + gRPC Starter
